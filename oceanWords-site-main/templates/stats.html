@@ -1,0 +1,38 @@
+{% extends "base_page.html" %}
+
+{% block page-title %}
+Статистика по терминам
+{% endblock %}
+
+{% block page-lead %}
+На этой странице отображается сводная информация по добавленным океанологическим терминам.
+{% endblock %}
+
+{% block content %}
+<div class="container px-4 py-5">
+
+    <ul class="list-group">
+        <li class="list-group-item">
+            Общее количество терминов: <strong>{{ terms_all }}</strong>
+        </li>
+        <li class="list-group-item">
+            Терминов из базы: <strong>{{ terms_own }}</strong>
+        </li>
+        <li class="list-group-item">
+            Добавлено пользователем: <strong>{{ terms_added }}</strong>
+        </li>
+        <li class="list-group-item">
+            Средняя длина описания (слов): <strong>{{ words_avg|floatformat:1 }}</strong>
+        </li>
+        <li class="list-group-item">
+            Максимальная длина описания: <strong>{{ words_max }}</strong>
+        </li>
+        <li class="list-group-item">
+            Минимальная длина описания: <strong>{{ words_min }}</strong>
+        </li>
+    </ul>
+
+    <a href="/" class="btn btn-primary mt-3">На главную</a>
+
+</div>
+{% endblock %}

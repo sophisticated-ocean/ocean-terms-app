@@ -1,0 +1,27 @@
+{% extends "base_page.html" %}
+
+{% block page-title %}
+Результат квиза
+{% endblock %}
+
+{% block page-lead %}
+Проверка ответа на случайный вопрос
+{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    {% if is_correct %}
+        <h2 style="color: green;">Верно!</h2>
+        <p>Вы правильно определили термин.</p>
+    {% else %}
+        <h2 style="color: red;">Неверно</h2>
+        <p>Ваш ответ: {{ user_answer }}</p>
+        <p>Правильный ответ: {{ correct_answer }}</p>
+    {% endif %}
+
+    <a href="/quiz" class="btn btn-primary mt-3">Следующий вопрос</a>
+    <a href="/terms-list" class="btn btn-secondary mt-3">Вернуться к списку терминов</a>
+
+</div>
+{% endblock %}

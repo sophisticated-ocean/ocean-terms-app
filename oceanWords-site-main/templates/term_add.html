@@ -1,0 +1,38 @@
+{% extends "base_page.html" %}
+
+{% block page-title %}
+Добавить новый термин
+{% endblock %}
+
+{% block page-lead %}
+Заполните форму, чтобы добавить новую карточку с океанологическим термином.
+{% endblock %}
+
+{% block content %}
+<div class="container px-4 py-5">
+
+    <form method="post" action="/send-term">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">Ваше имя</label>
+            <input type="text" class="form-control" name="name">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Термин</label>
+            <input type="text" class="form-control" name="new_term" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Описание</label>
+            <textarea class="form-control" name="new_definition" rows="3" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Добавить термин</button>
+    </form>
+
+    <a href="/terms-list" class="btn btn-secondary mt-3">К списку терминов</a>
+
+</div>
+{% endblock %}

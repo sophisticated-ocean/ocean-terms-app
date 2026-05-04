@@ -1,0 +1,25 @@
+{% extends "base_page.html" %}
+
+{% block page-title %}
+Случайный термин
+{% endblock %}
+
+{% block page-lead %}
+Страница для быстрого повторения: приложение выбирает одну карточку из списка.
+{% endblock %}
+
+{% block content %}
+<div class="container px-4 py-5">
+
+    <div class="card">
+        <div class="card-body">
+            <h2 class="card-title">{{ term.term }}</h2>
+            <p class="card-text fs-5">{{ term.definition }}</p>
+        </div>
+    </div>
+
+    <a href="/random-term" class="btn btn-primary mt-3">Показать другой термин</a>
+    <a href="/terms-list" class="btn btn-secondary mt-3">К списку терминов</a>
+
+</div>
+{% endblock %}

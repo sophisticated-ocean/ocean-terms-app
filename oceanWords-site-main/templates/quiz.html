@@ -1,0 +1,34 @@
+{% extends "base_page.html" %}
+
+{% block page-title %}
+Мини-квиз по океанологии
+{% endblock %}
+
+{% block page-lead %}
+Приложение случайно выбирает определение, а вам нужно вспомнить соответствующий термин.
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Вопрос</h2>
+
+    <p class="fs-4">
+        Какой термин соответствует этому определению?
+    </p>
+
+    <div class="alert alert-info">
+        {{ question.definition }}
+    </div>
+
+    <form method="post" action="/check-quiz">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label for="answer" class="form-label">Ваш ответ:</label>
+            <input type="text" class="form-control" id="answer" name="answer">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Проверить</button>
+    </form>
+</div>
+{% endblock %}

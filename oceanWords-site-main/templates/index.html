@@ -1,0 +1,65 @@
+{% extends "base_page.html" %}
+
+{% block page-title %}
+Карточки по океанологии
+{% endblock %}
+
+{% block page-lead %}
+Небольшое образовательное веб-приложение для изучения базовых терминов по океанологии:
+течения, водные массы, фронтальные зоны и процессы в океане.
+{% endblock %}
+
+{% block content %}
+<div class="container px-4 py-5" id="project-contents">
+    <h2 class="pb-2 border-bottom">Разделы приложения</h2>
+
+    <div class="row g-4 py-5 row-cols-1 row-cols-lg-3">
+        <div class="col d-flex">
+            <div>
+                <h3 class="fs-2">Список терминов</h3>
+                <p>Карточки с океанологическими терминами, описаниями и поиском по ключевым словам.</p>
+                <a href="/terms-list" class="btn btn-primary">Посмотреть</a>
+            </div>
+        </div>
+
+        <div class="col d-flex">
+            <div>
+                <h3 class="fs-2">Добавить термин</h3>
+                <p>Форма для добавления новой карточки с проверкой пустых полей.</p>
+                <a href="/add-term" class="btn btn-primary">Добавить</a>
+            </div>
+        </div>
+
+        <div class="col d-flex">
+            <div>
+                <h3 class="fs-2">Мини-квиз</h3>
+                <p>Случайное определение из списка терминов: нужно вспомнить правильный термин.</p>
+                <a href="/quiz" class="btn btn-primary">Пройти квиз</a>
+            </div>
+        </div>
+
+        <div class="col d-flex">
+            <div>
+                <h3 class="fs-2">Случайный термин</h3>
+                <p>Быстрое повторение: приложение случайно выбирает одну карточку из списка.</p>
+                <a href="/random-term" class="btn btn-primary">Показать</a>
+            </div>
+        </div>
+
+        <div class="col d-flex">
+            <div>
+                <h3 class="fs-2">Статистика</h3>
+                <p>Количество терминов и простая обработка данных по длине описаний.</p>
+                <a href="/stats" class="btn btn-primary">Изучить</a>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="pb-2 border-bottom">О проекте</h2>
+    <p>
+        Проект создан как учебный тренажёр по океанологии. Он помогает повторять ключевые понятия,
+        которые используются при изучении физических процессов в океане, спутниковых наблюдений
+        и морских экспедиционных данных.
+    </p>
+</div>
+{% endblock %}
